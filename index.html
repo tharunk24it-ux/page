@@ -1,38 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page Replacement Algorithms Simulator</title>
+    <title>Page Replacement Simulator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Page Replacement Algorithms Simulator</h1>
-        
-        <div class="input-section">
-            <div class="input-group">
-                <label for="pages">Page Reference String (space or comma separated):</label>
-                <input type="text" id="pages" placeholder="e.g., 7 0 1 2 0 3 0 4 2 3" required>
-            </div>
-            
-            <div class="input-group">
-                <label for="frames">Number of Frames:</label>
-                <input type="number" id="frames" min="1" placeholder="e.g., 3" required>
-            </div>
-            
-            <div class="buttons">
-                <button id="fifo-btn">Run FIFO</button>
-                <button id="lru-btn">Run LRU</button>
-                <button id="optimal-btn">Run Optimal</button>
-            </div>
-            
-            <div id="error-message" class="error"></div>
+
+<div class="header">
+    <h1>Page Replacement Simulator</h1>
+    <p>FIFO • LRU • Optimal</p>
+</div>
+
+<div class="container">
+
+    <div class="card input-card">
+        <h2>Input</h2>
+
+        <label>Page Reference String</label>
+        <input id="pages" placeholder="e.g. 1,2,3,1,4,5">
+
+        <label>Number of Frames</label>
+        <input id="frames" placeholder="e.g. 3">
+
+        <div class="btn-group">
+            <button onclick="generateRandomExample()">🎲 Random</button>
+            <button onclick="runAll()">▶ Run All</button>
         </div>
-        
-        <div id="results" class="results"></div>
+
+        <div class="btn-group">
+            <button onclick="runFIFO()">FIFO</button>
+            <button onclick="runLRU()">LRU</button>
+            <button onclick="runOptimal()">Optimal</button>
+        </div>
+
+        <button class="clear-btn" onclick="clearOutput()">Clear</button>
     </div>
 
-    <script src="script.js"></script>
+    <div class="card output-card">
+        <h2>Results</h2>
+        <div id="output">No results yet</div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
